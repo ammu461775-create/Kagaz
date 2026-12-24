@@ -1,0 +1,46 @@
+{
+  "service_id": "income_certificate",
+  "title_hi": "आय प्रमाण पत्र",
+  "title_en": "Income Certificate",
+  "department": "State Revenue / e-District",
+  "fee": "राज्य पोर्टल अनुसार",
+  "processing": "7 - 15 कार्य दिवस",
+  "where_hi": "तहसील / लोक सेवा केंद्र / CSC",
+  "last_verified": "2026-12",
+  "source_url": "https://mpedistrict.gov.in",
+  "sections": [
+    {
+      "id": "id",
+      "label_hi": "पहचान प्रमाण",
+      "label_en": "Identity Proof",
+      "pick": 1,
+      "items": [
+        { "id": "pan", "text_hi": "PAN कार्ड", "text_en": "PAN Card" },
+        { "id": "voter", "text_hi": "वोटर ID", "text_en": "Voter ID" }
+      ]
+    },
+    {
+      "id": "income",
+      "label_hi": "आय का विवरण",
+      "label_en": "Income Proof",
+      "pick": 1,
+      "items": [
+        { "id": "salary", "text_hi": "वेतन पर्ची / नियोक्ता प्रमाण", "text_en": "Salary slip / employer proof" },
+        { "id": "itr", "text_hi": "ITR / स्व-घोषणा पत्र", "text_en": "ITR / self-declaration" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "photo", "text_hi": "पासपोर्ट फोटो", "text_en": "Passport photo" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "छात्रवृत्ति या योजना के लिए वैधता अवधि चेक करें।"
+  ],
+  "faq": []
+}
