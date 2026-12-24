@@ -1,0 +1,36 @@
+{
+  "service_id": "birth_certificate",
+  "title_hi": "जन्म प्रमाण पत्र",
+  "title_en": "Birth Certificate",
+  "department": "Municipal / Registrar",
+  "fee": "CRS / नगर निकाय अनुसार",
+  "processing": "7 - 21 कार्य दिवस",
+  "where_hi": "नगर पालिका / अस्पताल / CRS पोर्टल",
+  "last_verified": "2026-12",
+  "source_url": "https://crsorgi.gov.in",
+  "sections": [
+    {
+      "id": "hospital",
+      "label_hi": "जन्म रिकॉर्ड",
+      "label_en": "Birth Record",
+      "pick": 1,
+      "items": [
+        { "id": "discharge", "text_hi": "अस्पताल डिस्चार्ज स्लिप", "text_en": "Hospital discharge slip" },
+        { "id": "affidavit", "text_hi": "विलंब होने पर शपथ पत्र", "text_en": "Affidavit (if delayed)" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "parents_id", "text_hi": "माता-पिता के पहचान पत्र", "text_en": "Parents' ID copies" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "21 दिन के बाद पंजीकरण पर विलंब शुल्क/अनुमति लग सकती है।"
+  ],
+  "faq": []
+}
