@@ -1,6 +1,61 @@
 {
-  "content_version": 1,
+  "content_version": 2,
   "services": [
-    { "id": "pan_new_individual", "version": 1, "title_hi": "नया PAN कार्ड", "title_en": "New PAN Card", "dept": "Income Tax Dept (NSDL/UTIITSL)" }
+    {
+      "id": "pan_new_individual",
+      "version": 1,
+      "title_hi": "नया PAN कार्ड",
+      "title_en": "New PAN Card",
+      "dept": "Income Tax Dept (NSDL/UTIITSL)"
+    },
+    {
+      "id": "passport_fresh",
+      "version": 1,
+      "title_hi": "नया पासपोर्ट",
+      "title_en": "Fresh Passport",
+      "dept": "MEA / Passport Seva"
+    },
+    {
+      "id": "voter_id_new",
+      "version": 1,
+      "title_hi": "नया वोटर ID (Form 6)",
+      "title_en": "New Voter ID",
+      "dept": "Election Commission of India"
+    },
+    {
+      "id": "driving_licence_new",
+      "version": 1,
+      "title_hi": "नया ड्राइविंग लाइसेंस",
+      "title_en": "New Driving Licence",
+      "dept": "MoRTH / Parivahan"
+    },
+    {
+      "id": "domicile_certificate",
+      "version": 1,
+      "title_hi": "मूल निवासी प्रमाण पत्र",
+      "title_en": "Domicile Certificate",
+      "dept": "State Revenue / e-District"
+    },
+    {
+      "id": "income_certificate",
+      "version": 1,
+      "title_hi": "आय प्रमाण पत्र",
+      "title_en": "Income Certificate",
+      "dept": "State Revenue / e-District"
+    },
+    {
+      "id": "caste_certificate",
+      "version": 1,
+      "title_hi": "जाति प्रमाण पत्र",
+      "title_en": "Caste Certificate",
+      "dept": "State Revenue / e-District"
+    },
+    {
+      "id": "birth_certificate",
+      "version": 1,
+      "title_hi": "जन्म प्रमाण पत्र",
+      "title_en": "Birth Certificate",
+      "dept": "Municipal / Registrar"
+    }
   ]
 }
