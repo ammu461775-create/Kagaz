@@ -63,4 +63,8 @@ fun ChecklistScreen(serviceId: String, lang: String, onBack: () -> Unit, onReady
             }
             item { Spacer(Modifier.height(24.dp)) }
             item {
-                TextButton(onClick = onBack) { Text(if (lang == "hi") "वापस" else "Back")
+                TextButton(onClick = onBack) { Text(if (lang == "hi") "वापस" else "Back") }
+            }
+        }
+    }
+}
