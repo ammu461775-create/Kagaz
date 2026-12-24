@@ -1,6 +1,5 @@
 package ai.kagaz.app.ui
 
-import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import ai.kagaz.app.Lang
 import ai.kagaz.app.data.ContentRepo
 import ai.kagaz.app.data.ProgressStore
 import ai.kagaz.app.pdf.PdfExporter
@@ -25,7 +23,14 @@ fun ReadyScreen(serviceId: String, lang: String, isPro: Boolean, onBack: () -> U
         PdfExporter.export(ctx, s, store.ticked(serviceId), pendingOnly, watermark = !isPro)
     }
 
-    Column(Modifier.fillMaxSize().padding(24.dp).verticalScroll(rememberScrollState())) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(24.dp)
+            .verticalScroll(rememberScrollState())
+    ) {
         Text(if (lang == "hi") "तैयार" else "Ready", style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
@@ -42,7 +47,7 @@ fun ReadyScreen(serviceId: String, lang: String, isPro: Boolean, onBack: () -> U
         }
         if (!isPro) {
             Spacer(Modifier.height(20.dp))
-            Card {
+            Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
                     Text(if (lang == "hi") "Pro — ₹99 एक बार" else "Pro — ₹99 once")
                     Text(
