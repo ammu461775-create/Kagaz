@@ -1,0 +1,6 @@
+{
+  "content_version": 1,
+  "services": [
+    { "id": "pan_new_individual", "version": 1, "title_hi": "नया PAN कार्ड", "title_en": "New PAN Card", "dept": "Income Tax Dept (NSDL/UTIITSL)" }
+  ]
+}
