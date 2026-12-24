@@ -1,0 +1,49 @@
+{
+  "service_id": "passport_fresh",
+  "title_hi": "नया पासपोर्ट",
+  "title_en": "Fresh Passport",
+  "department": "MEA / Passport Seva",
+  "fee": "₹1,500 (36 पेज, सामान्य)",
+  "processing": "पुलिस वेरिफिकेशन के बाद",
+  "where_hi": "PSK / POPSK पासपोर्ट केंद्र",
+  "last_verified": "2026-12",
+  "source_url": "https://www.passportindia.gov.in",
+  "sections": [
+    {
+      "id": "poi",
+      "label_hi": "पहचान / जन्म तिथि प्रमाण",
+      "label_en": "Identity & DOB Proof",
+      "pick": 1,
+      "items": [
+        { "id": "pan", "text_hi": "PAN कार्ड", "text_en": "PAN Card" },
+        { "id": "voter", "text_hi": "वोटर ID", "text_en": "Voter ID" },
+        { "id": "birth", "text_hi": "जन्म प्रमाण पत्र", "text_en": "Birth Certificate" }
+      ]
+    },
+    {
+      "id": "poa",
+      "label_hi": "पते का प्रमाण",
+      "label_en": "Address Proof",
+      "pick": 1,
+      "items": [
+        { "id": "bill", "text_hi": "बिजली / पानी / गैस बिल", "text_en": "Utility bill" },
+        { "id": "bank", "text_hi": "बैंक पासबुक (सक्रिय खाता)", "text_en": "Active bank passbook" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "arn", "text_hi": "ऑनलाइन आवेदन रसीद / अपॉइंटमेंट स्लिप", "text_en": "Appointment receipt" },
+        { "id": "old_pass", "text_hi": "पुराना पासपोर्ट (यदि लागू हो)", "text_en": "Old passport (if any)" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "नाम की स्पेलिंग सभी दस्तावेज़ों में एक जैसी रखें।",
+    "अपॉइंटमेंट के समय मूल प्रतियां साथ रखें।"
+  ],
+  "faq": []
+}
