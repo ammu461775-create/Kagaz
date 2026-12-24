@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
 import ai.kagaz.app.billing.Billing
 import ai.kagaz.app.ui.*
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var billing: Billing
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         billing = Billing(this).also { it.start() }
 
@@ -27,7 +29,7 @@ class MainActivity : ComponentActivity() {
             var route by remember { mutableStateOf<Route>(Route.Home) }
             val prefs = getSharedPreferences(Lang.PREFS, Context.MODE_PRIVATE)
             var lang by remember { mutableStateOf(prefs.getString(Lang.KEY_LANG, "hi") ?: "hi") }
-            val isPro = prefs.getBoolean(Lang.KEY_PRO, false)
+            var isPro by remember { mutableStateOf(prefs.getBoolean(Lang.KEY_PRO, false)) }
 
             KagazTheme {
                 when (val r = route) {
@@ -40,7 +42,16 @@ class MainActivity : ComponentActivity() {
 
                     is Route.Check -> ChecklistScreen(r.id, lang, { route = Route.Detail(r.id) }, { route = Route.Ready(r.id) })
 
-                    is Route.Ready -> ReadyScreen(r.id, lang, isPro, { route = Route.Check(r.id) }, { billing.buy(this@MainActivity) })
+                    is Route.Ready -> ReadyScreen(
+                        r.id,
+                        lang,
+                        isPro,
+                        { route = Route.Check(r.id) },
+                        {
+                            billing.buy(this@MainActivity)
+                            isPro = prefs.getBoolean(Lang.KEY_PRO, false)
+                        }
+                    )
                 }
             }
         }
