@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import ai.kagaz.app.data.ContentRepo
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ServiceScreen(serviceId: String, lang: String, onBack: () -> Unit, onStart: () -> Unit) {
     val s = ContentRepo.service(LocalContext.current, serviceId) ?: return
