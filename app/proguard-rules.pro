@@ -1,0 +1,2 @@
+-keep class ai.kagaz.app.data.** { *; }
+-keep class com.android.billingclient.** { *; }
