@@ -34,4 +34,10 @@ class ProgressStore(ctx: Context) {
         root.put(serviceId, JSONArray(listOf(itemId)))
         save(root)
     }
+
+    fun setTicked(serviceId: String, items: Set<String>) {
+        val root = load()
+        root.put(serviceId, JSONArray(items.toList()))
+        save(root)
+    }
 }
