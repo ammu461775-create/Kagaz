@@ -39,7 +39,7 @@ class Billing(private val ctx: Context) : PurchasesUpdatedListener {
                         .build()
                 )).build()
         ) { _, res ->
-            val details = res.productDetailsList.firstOrNull() ?: return@queryProductDetailsAsync
+            val details = res.productDetailsList?.firstOrNull() ?: return@queryProductDetailsAsync
             val flow = BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(
                     BillingFlowParams.ProductDetailsParams.newBuilder()
