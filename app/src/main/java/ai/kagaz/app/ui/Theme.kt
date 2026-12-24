@@ -10,7 +10,8 @@ private val scheme = lightColorScheme(
     onPrimary = Color.White,
     surface = Color(0xFFFFFBF4),
     background = Color(0xFFFFFBF4),
-    onSurface = Color(0xFF141210)
+    onSurface = Color(0xFF141210),
+    onBackground = Color(0xFF141210)
 )
 
 @Composable
