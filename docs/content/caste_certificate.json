@@ -1,0 +1,36 @@
+{
+  "service_id": "caste_certificate",
+  "title_hi": "जाति प्रमाण पत्र",
+  "title_en": "Caste Certificate",
+  "department": "State Revenue / e-District",
+  "fee": "राज्य पोर्टल अनुसार",
+  "processing": "15 - 30 कार्य दिवस",
+  "where_hi": "तहसील / लोक सेवा केंद्र / CSC",
+  "last_verified": "2026-12",
+  "source_url": "https://mpedistrict.gov.in",
+  "sections": [
+    {
+      "id": "lineage",
+      "label_hi": "पारिवारिक / पूर्वज प्रमाण",
+      "label_en": "Family / Lineage Proof",
+      "pick": 1,
+      "items": [
+        { "id": "parent_cert", "text_hi": "माता-पिता का प्रमाण पत्र", "text_en": "Parents' certificate" },
+        { "id": "land_rec", "text_hi": "खसरा / खतौनी / पुराना रिकॉर्ड", "text_en": "Land / legacy record" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "decl", "text_hi": "आवेदन फॉर्म व फोटो", "text_en": "Application form & photo" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "श्रेणी (SC/ST/OBC) के हिसाब से अतिरिक्त दस्तावेज़ मांगे जा सकते हैं।"
+  ],
+  "faq": []
+}
