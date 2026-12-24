@@ -1,0 +1,47 @@
+{
+  "service_id": "domicile_certificate",
+  "title_hi": "मूल निवासी प्रमाण पत्र",
+  "title_en": "Domicile Certificate",
+  "department": "State Revenue / e-District",
+  "fee": "राज्य पोर्टल अनुसार",
+  "processing": "7 - 21 कार्य दिवस",
+  "where_hi": "तहसील / लोक सेवा केंद्र / CSC",
+  "last_verified": "2026-12",
+  "source_url": "https://mpedistrict.gov.in",
+  "sections": [
+    {
+      "id": "id",
+      "label_hi": "पहचान प्रमाण",
+      "label_en": "Identity Proof",
+      "pick": 1,
+      "items": [
+        { "id": "voter", "text_hi": "वोटर ID", "text_en": "Voter ID" },
+        { "id": "pan", "text_hi": "PAN कार्ड", "text_en": "PAN Card" }
+      ]
+    },
+    {
+      "id": "residence",
+      "label_hi": "निवास अवधि प्रमाण",
+      "label_en": "Residence Proof",
+      "pick": 1,
+      "items": [
+        { "id": "school", "text_hi": "स्कूल TC / मार्कशीट", "text_en": "School TC / marksheet" },
+        { "id": "property", "text_hi": "संपत्ति / राशन दस्तावेज़", "text_en": "Property / ration record" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "self_decl", "text_hi": "स्व-घोषणा पत्र व फोटो", "text_en": "Self-declaration & photo" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "राज्य के पोर्टल (जैसे MP e-District) के नियम जांच लें।",
+    "आवेदन पावती सुरक्षित रखें।"
+  ],
+  "faq": []
+}
