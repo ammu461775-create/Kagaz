@@ -1,0 +1,38 @@
+{
+  "service_id": "pan_new_individual",
+  "version": 1,
+  "title_hi": "नया PAN कार्ड (व्यक्तिगत)",
+  "title_en": "New PAN Card (Individual)",
+  "department": "Income Tax Department (NSDL / UTIITSL)",
+  "fee": "₹107 + कूरियर",
+  "processing": "10–15 कार्य दिवस",
+  "where_hi": "ऑनलाइन (NSDL/UTIITSL) या नज़दीकी PAN सेवा केंद्र",
+  "last_verified": "2026-12-20",
+  "source_url": "https://www.incometax.gov.in/",
+  "sections": [
+    { "id": "identity", "label_hi": "पहचान का प्रमाण (एक)", "label_en": "Identity proof (one)", "pick": 1,
+      "items": [
+        { "id": "aadhaar", "text_hi": "आधार कार्ड (नाम व जन्मतिथि सहित)", "text_en": "Aadhaar with name & DOB" },
+        { "id": "voter", "text_hi": "वोटर आईडी", "text_en": "Voter ID" },
+        { "id": "dl", "text_hi": "ड्राइविंग लाइसेंस", "text_en": "Driving licence" }
+      ] },
+    { "id": "address", "label_hi": "पते का प्रमाण (एक)", "label_en": "Address proof (one)", "pick": 1,
+      "items": [
+        { "id": "bill", "text_hi": "बिजली/पानी बिल (3 माह से पुराना नहीं)", "text_en": "Utility bill (<3 months)" },
+        { "id": "bank_stmt", "text_hi": "बैंक स्टेटमेंट (पते सहित)", "text_en": "Bank statement with address" }
+      ] },
+    { "id": "mandatory", "label_hi": "अनिवार्य", "label_en": "Mandatory", "pick": 0,
+      "items": [
+        { "id": "form49a", "text_hi": "फॉर्म 49A भरा और हस्ताक्षरित", "text_en": "Form 49A filled & signed" },
+        { "id": "photo", "text_hi": "पासपोर्ट फोटो 2 (3.5×2.5 सेमी, सफेद बैकग्राउंड)", "text_en": "2 photos, 3.5×2.5 cm, white bg" },
+        { "id": "sign", "text_hi": "हस्ताक्षर सफेद कागज पर (3 सेमी)", "text_en": "Signature on white paper" }
+      ] }
+  ],
+  "gotchas_hi": [
+    "नाम में बदलाव हो तो अलग प्रक्रिया है",
+    "हस्ताक्षर बॉक्स के अंदर ही करें"
+  ],
+  "faq": [
+    { "q_hi": "क्या ऑनलाइन हो सकता है?", "a_hi": "हाँ, NSDL या UTIITSL पोर्टल से। बायोमेट्रिक के लिए केंद्र जाना पड़ सकता है।" }
+  ]
+}
