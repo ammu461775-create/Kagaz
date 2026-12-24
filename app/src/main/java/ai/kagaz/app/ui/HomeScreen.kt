@@ -20,10 +20,25 @@ fun HomeScreen(lang: String, onLang: (String) -> Unit, onOpen: (String) -> Unit)
     var q by remember { mutableStateOf("") }
     val all = remember { ContentRepo.all(ctx) }
     val filtered = remember(q) {
-        if (q.isBlank()) all else all.filter { (it.titleHi + it.titleEn + it.department).contains(q, true) }
+        val query = q.trim()
+        if (query.isEmpty()) {
+            all
+        } else {
+            val tokens = query.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            all.filter { item ->
+                val haystack = "${item.id} ${item.titleHi} ${item.titleEn} ${item.department}"
+                tokens.all { token -> haystack.contains(token, ignoreCase = true) }
+            }
+        }
     }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(16.dp)
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Kagaz", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             TextButton(onClick = { onLang(if (lang == "hi") "en" else "hi") }) {
@@ -36,20 +51,36 @@ fun HomeScreen(lang: String, onLang: (String) -> Unit, onOpen: (String) -> Unit)
         )
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
-            value = q, onValueChange = { q = it },
+            value = q,
+            onValueChange = { q = it },
             placeholder = { Text(if (lang == "hi") "सेवा खोजें (PAN, पासपोर्ट…)" else "Search a service") },
             leadingIcon = { Icon(Icons.Default.Search, null) },
-            singleLine = true, modifier = Modifier.fillMaxWidth()
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(12.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(filtered, key = { it.id }) { s ->
-                Card(Modifier.fillMaxWidth().clickable { onOpen(s.id) }) {
-                    Column(Modifier.padding(14.dp)) {
-                        Text(if (lang == "hi") s.titleHi else s.titleEn, style = MaterialTheme.typography.titleMedium)
-                        Text(s.department, style = MaterialTheme.typography.bodySmall)
-                        Text("${s.totalItems} ${if (lang == "hi") "दस्तावेज़" else "documents"}",
-                            style = MaterialTheme.typography.labelSmall)
+        if (filtered.isEmpty()) {
+            Text(
+                if (lang == "hi") "कोई सेवा नहीं मिली। अभी सिर्फ PAN कार्ड उपलब्ध है।"
+                else "No service found. Only PAN card is available right now.",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(filtered, key = { it.id }) { s ->
+                    Card(Modifier.fillMaxWidth().clickable { onOpen(s.id) }) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(if (lang == "hi") s.titleHi else s.titleEn, style = MaterialTheme.typography.titleMedium)
+                            Text(s.department, style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                "${s.totalItems} ${if (lang == "hi") "दस्तावेज़" else "documents"}",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
                     }
                 }
             }
