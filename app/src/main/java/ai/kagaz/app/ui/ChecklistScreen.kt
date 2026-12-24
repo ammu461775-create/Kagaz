@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import ai.kagaz.app.data.ContentRepo
 import ai.kagaz.app.data.ProgressStore
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChecklistScreen(serviceId: String, lang: String, onBack: () -> Unit, onReady: () -> Unit) {
     val ctx = LocalContext.current
@@ -20,12 +21,12 @@ fun ChecklistScreen(serviceId: String, lang: String, onBack: () -> Unit, onReady
     val store = remember { ProgressStore(ctx) }
     var ticked by remember { mutableStateOf(store.ticked(serviceId)) }
 
-    fun toggle(id: String, pickOne: Boolean) {
-        if (pickOne) store.setOnly(serviceId, id) else store.toggle(serviceId, id)
+    fun toggle(itemId: String, pickOne: Boolean) {
+        if (pickOne) store.setOnly(serviceId, itemId) else store.toggle(serviceId, itemId)
         ticked = store.ticked(serviceId)
     }
 
-    val canReady = s.sections.all { sec -> sec.items.any { it.id in ticked } }
+    val canReady = s.sections.all { sec -> sec.items.any { item -> item.id in ticked } }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(if (lang == "hi") s.titleHi else s.titleEn) }) },
@@ -49,21 +50,17 @@ fun ChecklistScreen(serviceId: String, lang: String, onBack: () -> Unit, onReady
                         modifier = Modifier.padding(top = 16.dp, bottom = 6.dp)
                     )
                 }
-                items(sec.items, key = { it.id }) { it ->
+                items(sec.items, key = { item -> item.id }) { item ->
                     Row(
-                        Modifier.fillMaxWidth().clickable { toggle(it.id, sec.pick == 1) }.padding(vertical = 6.dp),
+                        Modifier.fillMaxWidth().clickable { toggle(item.id, sec.pick == 1) }.padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (sec.pick == 1) RadioButton(it.id in ticked, onClick = { toggle(it.id, true) })
-                        else Checkbox(it.id in ticked, onCheckedChange = { toggle(it.id, false) })
-                        Text(if (lang == "hi") it.textHi else it.textEn, style = MaterialTheme.typography.bodyMedium)
+                        if (sec.pick == 1) RadioButton(item.id in ticked, onClick = { toggle(item.id, true) })
+                        else Checkbox(item.id in ticked, onCheckedChange = { toggle(item.id, false) })
+                        Text(if (lang == "hi") item.textHi else item.textEn, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
             item {
-                TextButton(onClick = onBack) { Text(if (lang == "hi") "वापस" else "Back") }
-            }
-        }
-    }
-}
+                TextButton(onClick = onBack) { Text(if (lang == "hi") "वापस" else "Back")
