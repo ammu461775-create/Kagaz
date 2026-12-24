@@ -10,7 +10,13 @@ class Billing(private val ctx: Context) : PurchasesUpdatedListener {
     companion object { const val PRO = "kagaz_pro" }
 
     private val client: BillingClient = BillingClient.newBuilder(ctx)
-        .setListener(this).enablePendingPurchases().build()
+        .setListener(this)
+        .enablePendingPurchases(
+            PendingPurchasesParams.newBuilder()
+                .enableOneTimeProducts()
+                .build()
+        )
+        .build()
 
     fun start() {
         client.startConnection(object : BillingClientStateListener {
@@ -39,7 +45,7 @@ class Billing(private val ctx: Context) : PurchasesUpdatedListener {
                         .build()
                 )).build()
         ) { _, res ->
-            val details = res.productDetailsList?.firstOrNull() ?: return@queryProductDetailsAsync
+            val details = res.productDetailsList.firstOrNull() ?: return@queryProductDetailsAsync
             val flow = BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(
                     BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -52,7 +58,15 @@ class Billing(private val ctx: Context) : PurchasesUpdatedListener {
     override fun onPurchasesUpdated(r: BillingResult, purchases: MutableList<Purchase>?) {
         if (r.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
             purchases.forEach {
-                if (it.purchaseState == Purchase.PurchaseState.PURCHASED) setPro(true)
+                if (it.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                    if (!it.isAcknowledged) {
+                        val params = AcknowledgePurchaseParams.newBuilder()
+                            .setPurchaseToken(it.purchaseToken)
+                            .build()
+                        client.acknowledgePurchase(params) { _ -> }
+                    }
+                    setPro(true)
+                }
             }
         }
     }
