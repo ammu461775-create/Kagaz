@@ -1,0 +1,48 @@
+{
+  "service_id": "voter_id_new",
+  "title_hi": "नया वोटर ID (Form 6)",
+  "title_en": "New Voter ID",
+  "department": "Election Commission of India",
+  "fee": "निःशुल्क",
+  "processing": "BLO सत्यापन के बाद",
+  "where_hi": "Voters Portal / ERO कार्यालय",
+  "last_verified": "2026-12",
+  "source_url": "https://voters.eci.gov.in",
+  "sections": [
+    {
+      "id": "age",
+      "label_hi": "उम्र का प्रमाण",
+      "label_en": "Age Proof",
+      "pick": 1,
+      "items": [
+        { "id": "birth", "text_hi": "जन्म प्रमाण पत्र", "text_en": "Birth Certificate" },
+        { "id": "marksheet", "text_hi": "10वीं/12वीं मार्कशीट", "text_en": "10th/12th Marksheet" },
+        { "id": "pan", "text_hi": "PAN कार्ड", "text_en": "PAN Card" }
+      ]
+    },
+    {
+      "id": "addr",
+      "label_hi": "निवास प्रमाण",
+      "label_en": "Residence Proof",
+      "pick": 1,
+      "items": [
+        { "id": "bill", "text_hi": "बिजली / पानी / गैस बिल", "text_en": "Utility bill" },
+        { "id": "passport", "text_hi": "पासपोर्ट", "text_en": "Passport" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "photo", "text_hi": "पासपोर्ट साइज़ फोटो", "text_en": "Passport photo" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "18+ आयु होना अनिवार्य है।",
+    "पहले से किसी बूथ पर नाम दर्ज न हो।"
+  ],
+  "faq": []
+}
