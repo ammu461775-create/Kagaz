@@ -44,9 +44,9 @@ class Billing(private val ctx: Context) : PurchasesUpdatedListener {
                         .setProductType(BillingClient.ProductType.INAPP)
                         .build()
                 )).build()
-        ) { billingResult, productDetailsResult ->
+        ) { billingResult, productDetailsList ->
             if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            val details = productDetailsResult.productDetailsList.firstOrNull() ?: return@queryProductDetailsAsync
+            val details = productDetailsList?.firstOrNull() ?: return@queryProductDetailsAsync
             val flow = BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(
                     BillingFlowParams.ProductDetailsParams.newBuilder()
