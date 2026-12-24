@@ -1,0 +1,48 @@
+{
+  "service_id": "driving_licence_new",
+  "title_hi": "नया ड्राइविंग लाइसेंस",
+  "title_en": "New Driving Licence",
+  "department": "MoRTH / Parivahan",
+  "fee": "RTO श्रेणी अनुसार",
+  "processing": "LL के बाद स्लॉट टेस्ट",
+  "where_hi": "RTO / Parivahan केंद्र",
+  "last_verified": "2026-12",
+  "source_url": "https://parivahan.gov.in",
+  "sections": [
+    {
+      "id": "age_id",
+      "label_hi": "पहचान व उम्र प्रमाण",
+      "label_en": "Identity & Age Proof",
+      "pick": 1,
+      "items": [
+        { "id": "passport", "text_hi": "पासपोर्ट", "text_en": "Passport" },
+        { "id": "voter", "text_hi": "वोटर ID", "text_en": "Voter ID" }
+      ]
+    },
+    {
+      "id": "addr",
+      "label_hi": "पते का प्रमाण",
+      "label_en": "Address Proof",
+      "pick": 1,
+      "items": [
+        { "id": "bill", "text_hi": "बिजली / टेलीफोन बिल", "text_en": "Utility bill" },
+        { "id": "rental", "text_hi": "रेंट एग्रीमेंट / पासबुक", "text_en": "Lease or passbook" }
+      ]
+    },
+    {
+      "id": "mandatory",
+      "label_hi": "अनिवार्य",
+      "label_en": "Mandatory",
+      "pick": 0,
+      "items": [
+        { "id": "llr", "text_hi": "लर्नर लाइसेंस (LL) विवरण", "text_en": "Learner Licence details" },
+        { "id": "form1a", "text_hi": "मेडिकल सर्टिफिकेट (यदि लागू)", "text_en": "Medical certificate (if applicable)" }
+      ]
+    }
+  ],
+  "gotchas_hi": [
+    "LL जारी होने के बाद तय समय पूरे होने पर ही DL टेस्ट दें।",
+    "वाहन श्रेणी के अनुसार हेलमेट/जूते नियम पालन करें।"
+  ],
+  "faq": []
+}
